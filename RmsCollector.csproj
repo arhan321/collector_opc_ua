@@ -17,7 +17,7 @@
     <PackageReference Include="OPCFoundation.NetStandard.Opc.Ua.Server" Version="1.5.378.196" />
     <PackageReference Include="OPCFoundation.NetStandard.Opc.Ua.Configuration" Version="1.5.378.196" />
     <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.8" />
-    <CollectorSource Include="src-csharp/AssemblyInfo.cs;src-csharp/Configuration.cs;src-csharp/JobMonitorEvidence.cs;src-csharp/Models.cs;src-csharp/Program.cs;src-csharp/Readers.cs;src-csharp/MockSimulation.cs;src-csharp/YmConnectReader.cs" />
+    <CollectorSource Include="src-csharp/AssemblyInfo.cs;src-csharp/Configuration.cs;src-csharp/JobMonitorEvidence.cs;src-csharp/Models.cs;src-csharp/Program.cs;src-csharp/Readers.cs;src-csharp/MockSimulation.cs;src-csharp/YmConnectReader.cs;src-csharp/YmConnection.cs" />
     <CollectorSource Include="src-csharp/ReducerCapture/CaptureCli.cs;src-csharp/ReducerCapture/CaptureOptions.cs;src-csharp/ReducerCapture/CaptureService.cs;src-csharp/ReducerCapture/ControllerFileSource.cs" />
     <CollectorSource Include="src-csharp/DesktopSupport/CollectorRuntime.cs;src-csharp/DesktopSupport/RobotRegistry.cs" />
     <CollectorSource Include="src-csharp/SqlRegistry/Contracts.cs;src-csharp/SqlRegistry/SqlCollectorCoordinator.cs;src-csharp/SqlRegistry/SqlRobotRepository.cs" />

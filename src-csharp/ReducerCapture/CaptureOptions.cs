@@ -94,8 +94,8 @@ internal sealed class CaptureOptions
                     throw new InvalidDataException("Unknown robot config key: " + key);
             }
         }
-        if (robots.Count is < 1 or > 8 || robots.Select(r => r.Id).Distinct().Count() != robots.Count || robots.Select(r => r.Ip).Distinct().Count() != robots.Count)
-            throw new InvalidDataException("Configure 1 to 8 unique robot IDs and controller IPs.");
+        if (robots.Count == 0 || robots.Select(r => r.Id).Distinct().Count() != robots.Count || robots.Select(r => r.Ip).Distinct().Count() != robots.Count)
+            throw new InvalidDataException("Configure at least one robot; robot IDs and controller IPs must be unique.");
         return robots;
     }
 }
