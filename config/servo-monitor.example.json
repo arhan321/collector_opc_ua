@@ -1,0 +1,35 @@
+{
+  "SchemaVersion": 1,
+  "Robots": [
+    {
+      "RobotName": "ROBOT_SM_01",
+      "ControllerIp": "10.59.113.128",
+      "ControlGroup": "R1",
+      "Enabled": false,
+      "Verified": false,
+      "VerifiedBy": "",
+      "VerifiedAtUtc": "",
+      "SourceReference": "",
+      "LevelContext": "condition_file",
+      "ConditionNumber": 1,
+      "ConditionNumberSource": null,
+      "FunctionEnabledSource": null,
+      "MaxDisturbance": {
+        "S": {"Kind": "register", "Address": null, "Scale": 1},
+        "L": {"Kind": "register", "Address": null, "Scale": 1},
+        "U": {"Kind": "register", "Address": null, "Scale": 1},
+        "R": {"Kind": "register", "Address": null, "Scale": 1},
+        "B": {"Kind": "register", "Address": null, "Scale": 1},
+        "T": {"Kind": "register", "Address": null, "Scale": 1}
+      },
+      "DetectLevel": {
+        "S": {"Kind": "register", "Address": null, "Scale": 1},
+        "L": {"Kind": "register", "Address": null, "Scale": 1},
+        "U": {"Kind": "register", "Address": null, "Scale": 1},
+        "R": {"Kind": "register", "Address": null, "Scale": 1},
+        "B": {"Kind": "register", "Address": null, "Scale": 1},
+        "T": {"Kind": "register", "Address": null, "Scale": 1}
+      }
+    }
+  ]
+}

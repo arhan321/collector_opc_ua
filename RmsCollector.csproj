@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>rms_collector_opcua</AssemblyName>
+    <RootNamespace>RmsCollector</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PlatformTarget>x64</PlatformTarget>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <PublishAot>false</PublishAot>
+    <PublishTrimmed>false</PublishTrimmed>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="OPCFoundation.NetStandard.Opc.Ua.Server" Version="1.5.378.196" />
+    <PackageReference Include="OPCFoundation.NetStandard.Opc.Ua.Configuration" Version="1.5.378.196" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.8" />
+    <CollectorSource Include="src-csharp/AssemblyInfo.cs;src-csharp/Configuration.cs;src-csharp/JobMonitorEvidence.cs;src-csharp/Models.cs;src-csharp/Program.cs;src-csharp/Readers.cs;src-csharp/MockSimulation.cs;src-csharp/YmConnectReader.cs" />
+    <CollectorSource Include="src-csharp/ReducerCapture/CaptureCli.cs;src-csharp/ReducerCapture/CaptureOptions.cs;src-csharp/ReducerCapture/CaptureService.cs;src-csharp/ReducerCapture/ControllerFileSource.cs" />
+    <CollectorSource Include="src-csharp/DesktopSupport/CollectorRuntime.cs;src-csharp/DesktopSupport/RobotRegistry.cs" />
+    <CollectorSource Include="src-csharp/SqlRegistry/Contracts.cs;src-csharp/SqlRegistry/SqlCollectorCoordinator.cs;src-csharp/SqlRegistry/SqlRobotRepository.cs" />
+    <CollectorSource Include="src-csharp/ServoMonitoring.cs;src-csharp/ServoEvidenceCapture.cs;opcua/RmsNodeManager.Servo.cs" />
+    <CollectorSource Include="src-csharp/AlarmAxisDiagnostics.cs;opcua/RmsNodeManager.AxisAlarms.cs" />
+    <CollectorSource Include="opcua/OpcUaHost.cs;opcua/OpcUaSettings.cs;opcua/RmsNodeManager.cs" />
+    <Compile Include="@(CollectorSource)" />
+    <Reference Include="YMConnect_CS">
+      <HintPath>sdk/dotnet/YMConnect_CS.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <None Update="sdk/dotnet/YMConnect.dll" Link="YMConnect.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="sdk/dotnet/LICENSE" Link="licenses/YMConnect-LICENSE" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="opcua/licenses/**" Link="licenses/%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="config/collector.opcua.conf;config/robots.opcua.conf" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="config/reducer-capture.conf" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="config/servo-monitor.json;config/servo-monitor.example.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="config/alarm-axis-rules.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="config/collector.mock8.conf;config/robots.mock8.conf;config/mock-robots.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="PANDUAN_IGNITION_OPCUA.md;RINGKASAN_PERUBAHAN_OPCUA.md" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="deploy/windows/*OPCUA.cmd;deploy/windows/CHECK_SDK.cmd;deploy/windows/TEST_MOCK.cmd;deploy/windows/MULAI_DI_SINI.txt" Link="%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="deploy/windows/CAPTURE_REDUCER*.cmd" Link="%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="CheckCollectorSourceFiles" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(MSBuildProjectDirectory)/%(CollectorSource.Identity)')" Text="File source collector belum ditemukan: %(CollectorSource.Identity). Salin file patch dengan struktur folder yang sama ke $(MSBuildProjectDirectory), lalu build ulang." />
+  </Target>
+  <Target Name="CheckVendorSdk" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('sdk/dotnet/YMConnect_CS.dll') Or !Exists('sdk/dotnet/YMConnect.dll')" Text="Keep the official matching YMConnect_CS.dll and YMConnect.dll in sdk/dotnet." />
+  </Target>
+</Project>
